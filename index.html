@@ -978,6 +978,96 @@
       line-height: 1.25;
     }
 
+    /* Dedicated Birthday Video Message inside the Love Letter */
+    .video-message-section {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px dashed rgba(224, 195, 252, 0.24);
+      text-align: center;
+    }
+
+    .video-section-heading {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.38rem, 3.8vw, 1.78rem);
+      line-height: 1.2;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      text-wrap: balance;
+    }
+
+    .video-emoji {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: rgba(238, 228, 252, 0.45);
+      border: 1px solid rgba(248, 245, 252, 0.32);
+      font-size: 1rem;
+      vertical-align: middle;
+      margin-left: 4px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .video-frame-card {
+      position: relative;
+      display: inline-block;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 10px;
+      border-radius: 18px;
+      background: rgba(24, 21, 48, 0.72);
+      border: 1px solid rgba(242, 181, 160, 0.45);
+      box-shadow:
+        inset 0 1px 0 rgba(248, 245, 252, 0.16),
+        0 18px 42px -12px rgba(6, 7, 20, 0.78),
+        0 0 32px -6px rgba(242, 181, 160, 0.25);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      overflow: hidden;
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .video-frame-card {
+        background: rgba(26, 22, 50, 0.96);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
+    }
+
+    .birthday-video {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: min(68dvh, 520px);
+      height: auto;
+      margin: 0 auto;
+      border-radius: 12px;
+      background: #0a0d1c;
+    }
+
+    .video-fallback {
+      padding: 28px 18px;
+      border-radius: 12px;
+      background: rgba(13, 17, 36, 0.78);
+      border: 1px dashed rgba(242, 181, 160, 0.35);
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    .love-letter-paper .video-caption {
+      margin-top: 12px;
+      margin-bottom: 0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--accent-lavender);
+      text-align: center;
+    }
+
     .letter-actions {
       display: flex;
       justify-content: flex-end;
@@ -1165,6 +1255,28 @@
                 Thank you for your patience, your kindness, every little "hehe," and for loving me the way you do across screens and time zones. Here's to 18, to everything waiting for you this year, and to counting down the seconds until every mile between us disappears.
               </p>
               <p class="love-letter-signoff">Forever yours, Avi ❤️</p>
+
+              <div class="video-message-section" aria-labelledby="video-message-heading">
+                <h3 id="video-message-heading" class="video-section-heading">A Birthday Message From Me <span class="video-emoji" aria-hidden="true">🎥</span></h3>
+                <div class="video-frame-card">
+                  <video
+                    class="birthday-video"
+                    id="birthday-video"
+                    controls
+                    playsinline
+                    preload="metadata"
+                  >
+                    <source id="birthday-video-source" src="./birthday-wish.mp4" type="video/mp4" />
+                    Your browser doesn't support embedded video playback yet — open
+                    <a href="./birthday-wish.mp4" style="color: #f2b5a0;">birthday-wish.mp4</a> directly.
+                  </video>
+                  <div class="video-fallback" id="video-fallback" hidden>
+                    Your birthday video message isn't loaded yet — refresh in a moment or check back soon ✨
+                  </div>
+                </div>
+                <p class="video-caption">Turn your sound up, birthday girl ❤️</p>
+              </div>
+
               <div class="letter-actions">
                 <button type="button" class="replay-confetti-btn" id="replay-confetti-btn">Replay celestial confetti ✨</button>
               </div>
@@ -1858,6 +1970,25 @@
         const rect = replayConfettiBtn.getBoundingClientRect();
         spawnConfettiBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
       });
+
+      const birthdayVideo = document.getElementById("birthday-video");
+      const birthdayVideoSource = document.getElementById("birthday-video-source");
+      const videoFallback = document.getElementById("video-fallback");
+
+      function showVideoFallback() {
+        if (!birthdayVideo || !videoFallback) return;
+        birthdayVideo.hidden = true;
+        videoFallback.hidden = false;
+      }
+
+      if (birthdayVideo && birthdayVideoSource && videoFallback) {
+        birthdayVideoSource.addEventListener("error", showVideoFallback);
+        birthdayVideo.addEventListener("error", showVideoFallback);
+        birthdayVideo.addEventListener("loadedmetadata", () => {
+          birthdayVideo.hidden = false;
+          videoFallback.hidden = true;
+        });
+      }
     })();
   </script>
 </body>

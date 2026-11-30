@@ -1013,9 +1013,8 @@
 
     .video-frame-card {
       position: relative;
-      display: inline-block;
-      width: fit-content;
-      max-width: 100%;
+      display: block;
+      width: min(100%, 316px);
       margin: 0 auto;
       padding: 10px;
       border-radius: 18px;
@@ -1038,25 +1037,246 @@
       }
     }
 
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d1124;
+    }
+
     .birthday-video {
       display: block;
-      width: auto;
-      max-width: 100%;
-      max-height: min(68dvh, 520px);
-      height: auto;
-      margin: 0 auto;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       border-radius: 12px;
       background: #0a0d1c;
     }
 
+    .video-overlay-start,
+    .video-overlay-end {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      text-align: center;
+      border-radius: 12px;
+      transition: opacity 0.45s var(--ease-out-expo);
+    }
+
+    /* Opaque start cover hiding the first video frame */
+    .video-overlay-start {
+      appearance: none;
+      border: none;
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(242, 181, 160, 0.16), transparent 46%),
+        radial-gradient(circle at 80% 82%, rgba(224, 195, 252, 0.16), transparent 48%),
+        linear-gradient(155deg, #0d1124 0%, #171432 52%, #221a38 100%);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .video-overlay-start.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .cover-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .cover-star {
+      position: absolute;
+      color: var(--accent-lavender);
+      opacity: 0.65;
+      animation: starTwinkle 3.4s ease-in-out infinite;
+    }
+
+    .cover-star--1 { top: 14%; left: 16%; width: 12px; height: 12px; color: var(--accent-rose); animation-delay: 0s; }
+    .cover-star--2 { top: 20%; right: 18%; width: 9px; height: 9px; animation-delay: 0.9s; }
+    .cover-star--3 { bottom: 22%; left: 14%; width: 10px; height: 10px; animation-delay: 1.7s; }
+    .cover-star--4 { bottom: 16%; right: 16%; width: 13px; height: 13px; color: var(--accent-rose); animation-delay: 2.3s; }
+    .cover-star--5 { top: 44%; left: 10%; width: 7px; height: 7px; opacity: 0.45; animation-delay: 1.2s; }
+    .cover-star--6 { top: 38%; right: 11%; width: 7px; height: 7px; opacity: 0.45; animation-delay: 2.7s; }
+
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.35; transform: scale(0.9); }
+      50% { opacity: 0.9; transform: scale(1.12); }
+    }
+
+    .play-orb {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f2b5a0 0%, #f6c9b8 100%);
+      color: #161128;
+      box-shadow:
+        0 12px 30px -6px rgba(242, 181, 160, 0.65),
+        0 0 26px rgba(242, 181, 160, 0.38);
+      transition: transform 0.28s var(--ease-spring), box-shadow 0.28s ease;
+    }
+
+    .play-orb::before {
+      content: "";
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(242, 181, 160, 0.55);
+      animation: playPulse 2.4s ease-out infinite;
+    }
+
+    @keyframes playPulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.24); opacity: 0; }
+      100% { transform: scale(1.24); opacity: 0; }
+    }
+
+    .video-overlay-start:hover .play-orb {
+      transform: scale(1.07);
+      box-shadow:
+        0 16px 36px -6px rgba(242, 181, 160, 0.78),
+        0 0 34px rgba(242, 181, 160, 0.5);
+    }
+
+    .video-overlay-start:active .play-orb {
+      transform: scale(0.96);
+    }
+
+    .play-orb svg {
+      width: 26px;
+      height: 26px;
+      margin-left: 3px;
+    }
+
+    .cover-title {
+      position: relative;
+      margin-top: 22px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(1.38rem, 4.4vw, 1.62rem);
+      line-height: 1.2;
+      color: var(--text-primary);
+      text-wrap: balance;
+    }
+
+    .cover-subtitle {
+      position: relative;
+      margin-top: 8px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent-lavender);
+      letter-spacing: 0.02em;
+    }
+
+    /* "The End" Replay Overlay */
+    .video-overlay-end {
+      background:
+        radial-gradient(circle at 50% 35%, rgba(242, 181, 160, 0.14), transparent 55%),
+        linear-gradient(160deg, rgba(13, 17, 36, 0.96) 0%, rgba(22, 20, 48, 0.95) 52%, rgba(34, 26, 56, 0.97) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .video-overlay-end.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .end-title {
+      position: relative;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(2.45rem, 7vw, 3.1rem);
+      line-height: 1.15;
+      padding-bottom: 0.08em;
+      color: var(--accent-rose);
+      text-shadow: 0 0 28px rgba(242, 181, 160, 0.44);
+    }
+
+    .love-letter-paper .end-subtitle {
+      position: relative;
+      margin-top: 10px;
+      margin-bottom: 0;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-align: center;
+    }
+
+    .watch-again-btn {
+      position: relative;
+      appearance: none;
+      margin-top: 24px;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(242, 181, 160, 0.52);
+      background: rgba(242, 181, 160, 0.14);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(248, 245, 252, 0.16),
+        0 8px 22px -6px rgba(242, 181, 160, 0.3);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.24s var(--ease-spring), background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .watch-again-btn:hover {
+      background: rgba(242, 181, 160, 0.24);
+      border-color: var(--accent-rose);
+      box-shadow:
+        inset 0 1px 0 rgba(248, 245, 252, 0.22),
+        0 12px 28px -6px rgba(242, 181, 160, 0.48);
+      transform: translateY(-2px);
+    }
+
+    .watch-again-btn:active {
+      transform: scale(0.96);
+    }
+
     .video-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 28px 18px;
       border-radius: 12px;
-      background: rgba(13, 17, 36, 0.78);
+      background: rgba(13, 17, 36, 0.92);
       border: 1px dashed rgba(242, 181, 160, 0.35);
       color: var(--text-secondary);
       font-size: 0.92rem;
       line-height: 1.6;
+      z-index: 12;
+    }
+
+    .video-fallback[hidden] {
+      display: none;
     }
 
     .love-letter-paper .video-caption {
@@ -1111,7 +1331,9 @@
         scroll-behavior: auto;
       }
       .celestial-crest,
-      .hero-sky-dot {
+      .hero-sky-dot,
+      .cover-star,
+      .play-orb::before {
         animation: none;
       }
       .reveal-section {
@@ -1259,19 +1481,58 @@
               <div class="video-message-section" aria-labelledby="video-message-heading">
                 <h3 id="video-message-heading" class="video-section-heading">A Birthday Message From Me <span class="video-emoji" aria-hidden="true">🎥</span></h3>
                 <div class="video-frame-card">
-                  <video
-                    class="birthday-video"
-                    id="birthday-video"
-                    controls
-                    playsinline
-                    preload="metadata"
-                  >
-                    <source id="birthday-video-source" src="./birthday-wish.mp4" type="video/mp4" />
-                    Your browser doesn't support embedded video playback yet. Open
-                    <a href="./birthday-wish.mp4" style="color: #f2b5a0;">birthday-wish.mp4</a> directly.
-                  </video>
-                  <div class="video-fallback" id="video-fallback" hidden>
-                    Your birthday video message isn't loaded yet. Refresh in a moment or check back soon ✨
+                  <div class="video-stage">
+                    <video
+                      class="birthday-video"
+                      id="birthday-video"
+                      controls
+                      playsinline
+                      disablePictureInPicture
+                      preload="metadata"
+                    >
+                      <source id="birthday-video-source" src="./birthday-wish.mp4" type="video/mp4" />
+                      Your browser doesn't support embedded video playback yet. Open
+                      <a href="./birthday-wish.mp4" style="color: #f2b5a0;">birthday-wish.mp4</a> directly.
+                    </video>
+
+                    <button
+                      type="button"
+                      class="video-overlay-start"
+                      id="video-start-overlay"
+                      aria-label="Play birthday video message, 3 minutes 22 seconds"
+                    >
+                      <span class="cover-stars" aria-hidden="true">
+                        <svg class="cover-star cover-star--1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"/></svg>
+                        <svg class="cover-star cover-star--2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"/></svg>
+                        <svg class="cover-star cover-star--3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"/></svg>
+                        <svg class="cover-star cover-star--4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"/></svg>
+                        <svg class="cover-star cover-star--5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"/></svg>
+                        <svg class="cover-star cover-star--6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"/></svg>
+                      </span>
+                      <span class="play-orb" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M8 5.5v13l10.5-6.5L8 5.5z" />
+                        </svg>
+                      </span>
+                      <span class="cover-title">A Birthday Message For You ✨</span>
+                      <span class="cover-subtitle">Tap to play • 3:22</span>
+                    </button>
+
+                    <div class="video-overlay-end" id="video-end-overlay" aria-hidden="true">
+                      <span class="cover-stars" aria-hidden="true">
+                        <svg class="cover-star cover-star--1" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"/></svg>
+                        <svg class="cover-star cover-star--2" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"/></svg>
+                        <svg class="cover-star cover-star--3" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"/></svg>
+                        <svg class="cover-star cover-star--4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1L12 2z"/></svg>
+                      </span>
+                      <div class="end-title">The End</div>
+                      <p class="end-subtitle">Happy 18th Birthday, mi amor ❤️</p>
+                      <button type="button" class="watch-again-btn" id="watch-again-btn">Watch Again ↺</button>
+                    </div>
+
+                    <div class="video-fallback" id="video-fallback" hidden>
+                      Your birthday video message isn't loaded yet. Refresh in a moment or check back soon ✨
+                    </div>
                   </div>
                 </div>
                 <p class="video-caption">Turn your sound up, birthday girl ❤️</p>
@@ -1974,11 +2235,45 @@
       const birthdayVideo = document.getElementById("birthday-video");
       const birthdayVideoSource = document.getElementById("birthday-video-source");
       const videoFallback = document.getElementById("video-fallback");
+      const videoStartOverlay = document.getElementById("video-start-overlay");
+      const videoEndOverlay = document.getElementById("video-end-overlay");
+      const watchAgainBtn = document.getElementById("watch-again-btn");
 
       function showVideoFallback() {
         if (!birthdayVideo || !videoFallback) return;
         birthdayVideo.hidden = true;
+        if (videoStartOverlay) videoStartOverlay.hidden = true;
+        if (videoEndOverlay) videoEndOverlay.hidden = true;
         videoFallback.hidden = false;
+      }
+
+      function hideStartOverlay() {
+        if (!videoStartOverlay) return;
+        videoStartOverlay.classList.add("is-hidden");
+        videoStartOverlay.setAttribute("tabindex", "-1");
+        videoStartOverlay.setAttribute("aria-hidden", "true");
+      }
+
+      function showEndOverlay() {
+        if (!videoEndOverlay) return;
+        videoEndOverlay.classList.add("is-visible");
+        videoEndOverlay.setAttribute("aria-hidden", "false");
+      }
+
+      function hideEndOverlay() {
+        if (!videoEndOverlay) return;
+        videoEndOverlay.classList.remove("is-visible");
+        videoEndOverlay.setAttribute("aria-hidden", "true");
+      }
+
+      function startPlaybackFromOverlay() {
+        if (!birthdayVideo) return;
+        hideStartOverlay();
+        hideEndOverlay();
+        const playPromise = birthdayVideo.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
       }
 
       if (birthdayVideo && birthdayVideoSource && videoFallback) {
@@ -1987,6 +2282,28 @@
         birthdayVideo.addEventListener("loadedmetadata", () => {
           birthdayVideo.hidden = false;
           videoFallback.hidden = true;
+        });
+
+        birthdayVideo.addEventListener("play", () => {
+          hideStartOverlay();
+          hideEndOverlay();
+        });
+
+        birthdayVideo.addEventListener("ended", showEndOverlay);
+      }
+
+      if (videoStartOverlay) {
+        videoStartOverlay.addEventListener("click", startPlaybackFromOverlay);
+      }
+
+      if (watchAgainBtn && birthdayVideo) {
+        watchAgainBtn.addEventListener("click", () => {
+          hideEndOverlay();
+          birthdayVideo.currentTime = 0;
+          const playPromise = birthdayVideo.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => {});
+          }
         });
       }
     })();
